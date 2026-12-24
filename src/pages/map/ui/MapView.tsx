@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BUILDINGS, type Building, type UserId } from '@/shared/config';
 import { plural } from '@/shared/lib/format';
@@ -10,6 +10,7 @@ import { BuildingTabs, Legend } from './BuildingTabs';
 import { Plan } from './Plan';
 import { countInBuilding, floorsOf, parseMapQuery, planTickets, roomInfo } from '../model/plan';
 import { RoomPanel } from './RoomPanel';
+import { useRevealRoom } from './use-reveal-room';
 
 interface MapViewProps {
   me: Me;
@@ -28,6 +29,8 @@ export function MapView({ me, tickets, refs, findUser }: MapViewProps) {
     (Object.keys(BUILDINGS) as Building[]).map(b => [b, countInBuilding(locations, onPlan, b)]),
   ) as Record<Building, number>;
   const selected = locations.find(l => l.id === room);
+  const panel = useRef<HTMLDivElement>(null);
+  useRevealRoom(panel, selected?.id);
 
   return (
     <Page
@@ -40,12 +43,14 @@ export function MapView({ me, tickets, refs, findUser }: MapViewProps) {
       </div>
       <div className="grid g2">
         <Plan building={building} floors={floorsOf(locations, onPlan, building)} roomId={room} />
-        <RoomPanel
-          me={me}
-          refs={refs}
-          info={selected ? roomInfo(selected, onPlan) : null}
-          findUser={findUser}
-        />
+        <div ref={panel} className="scroll-mt-90">
+          <RoomPanel
+            me={me}
+            refs={refs}
+            info={selected ? roomInfo(selected, onPlan) : null}
+            findUser={findUser}
+          />
+        </div>
       </div>
     </Page>
   );
