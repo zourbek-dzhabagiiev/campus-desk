@@ -17,8 +17,8 @@ export function CreatedPanel({ ticket }: { ticket: Ticket }) {
         Заявка <span className="num">{ticket.number}</span> принята
       </h2>
       <p>
-        Диспетчер назначит исполнителя в течение {sla.react}, работы выполнят за {sla.done}. О
-        каждом шаге придёт уведомление.
+        Администратор назначит исполнителя в течение {sla.react}, работы выполнят за {sla.done}. О
+        ходе заявки сообщит администратор.
       </p>
       <div className="row-flex">
         <Link className="btn pri" to={`/t/${ticket.id}`}>
