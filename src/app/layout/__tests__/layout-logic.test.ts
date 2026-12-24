@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { makeMe, makeTicket } from '@/entities/ticket/testing';
 import type { Me } from '@/shared/auth';
 import { searchTarget } from '../find-ticket';
-import { isCurrent, splitForTabBar, visibleNav } from '../nav';
+import { isCurrent, needsTabBar, splitForTabBar, visibleNav } from '../nav';
 
 const me = (id: number, ...roles: Me['roles']): Me => makeMe(roles, id);
 
@@ -64,5 +64,16 @@ describe('поиск заявки из шапки', () => {
     expect(searchTarget(tickets, ' лампа ', me(1, 'employee'))).toBe(
       `/tickets?q=${encodeURIComponent('лампа')}`,
     );
+  });
+});
+
+describe('нужна ли нижняя панель', () => {
+  it('исполнителю с одним разделом — нет', () => {
+    expect(needsTabBar(splitForTabBar(visibleNav(me(2, 'executor'))))).toBe(false);
+  });
+
+  it('заявителю и администратору — да', () => {
+    expect(needsTabBar(splitForTabBar(visibleNav(me(1, 'employee'))))).toBe(true);
+    expect(needsTabBar(splitForTabBar(visibleNav(me(3, 'admin'))))).toBe(true);
   });
 });

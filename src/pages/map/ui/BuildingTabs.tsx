@@ -18,7 +18,7 @@ export function BuildingTabs({ current, counts }: BuildingTabsProps) {
       <span ref={lens} className="lens" />
       {keys.map(key => (
         <Link key={key} to={`?b=${key}`} aria-current={key === current ? 'page' : undefined}>
-          {BUILDINGS[key]} <span className="num muted">{counts[key]}</span>
+          {BUILDINGS[key]} <span className="n">{counts[key]}</span>
         </Link>
       ))}
     </div>

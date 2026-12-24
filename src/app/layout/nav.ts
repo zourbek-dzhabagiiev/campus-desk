@@ -30,6 +30,11 @@ export function splitForTabBar(items: readonly NavItem[]): { tabs: NavItem[]; ex
   return { tabs, extra: items.filter(n => !tabs.includes(n)) };
 }
 
+/* Панель ради единственного раздела только занимает экран: вернуться к нему можно по логотипу */
+export function needsTabBar({ tabs, extra }: ReturnType<typeof splitForTabBar>): boolean {
+  return tabs.length > 1 || extra.length > 0;
+}
+
 /* Обзор подсвечивается только на «/», остальные разделы — и на вложенных адресах */
 export const isCurrent = (itemPath: string, current: string): boolean =>
   itemPath === '/' ? current === '/' : current.startsWith(itemPath);

@@ -35,7 +35,7 @@ export function ReportsView({ period, reports, categories }: ReportsViewProps) {
           />
         ))}
       </div>
-      <div className="grid g2">
+      <div className="grid g2 even">
         <Panel title="По статусам">
           <BarList rows={statusRows(summary)} />
         </Panel>
@@ -43,7 +43,7 @@ export function ReportsView({ period, reports, categories }: ReportsViewProps) {
           <BarList rows={priorityRows(summary)} />
         </Panel>
       </div>
-      <div className="grid g2e">
+      <div className="grid g2e even">
         <Panel title="По категориям">
           <BarList rows={categoryRows(cats)} categories={categories} />
         </Panel>

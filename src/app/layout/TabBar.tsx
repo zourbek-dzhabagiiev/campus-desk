@@ -3,7 +3,7 @@ import { Icon, Menu, Pill } from '@/shared/ui';
 import type { Me } from '@/shared/auth';
 import { useMenuAnchor } from '@/shared/lib/hooks';
 import { NavItemLink } from './NavItemLink';
-import { isCurrent, splitForTabBar, visibleNav } from './nav';
+import { isCurrent, needsTabBar, splitForTabBar, visibleNav } from './nav';
 import { usePendingUsers } from './use-pending-users';
 
 interface TabBarProps {
@@ -17,6 +17,7 @@ export function TabBar({ me, current }: TabBarProps) {
   const pending = usePendingUsers();
   const { anchor, toggle, close } = useMenuAnchor();
   const { tabs, extra } = splitForTabBar(visibleNav(me));
+  if (!needsTabBar({ tabs, extra })) return null;
   const extraCurrent = extra.some(n => isCurrent(n.path, current));
 
   return (

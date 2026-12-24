@@ -74,7 +74,7 @@ export function UserRow({ user, isMe, tickets, actions, onAction }: UserRowProps
       <td>
         <span className={tag.cls}>{tag.text}</span>
       </td>
-      <td className="hide-m num">{tickets}</td>
+      <td className="hide-m num r">{tickets}</td>
       {actions && (
         <td className="r">
           {!isMe && <RowActions user={user} actions={actions} onAction={onAction} />}

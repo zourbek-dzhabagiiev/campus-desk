@@ -20,7 +20,7 @@ export function UsersTable({ users, me, isAdmin, ticketCounts, onAction }: Users
             <th scope="col">Пользователь</th>
             <th scope="col">Роли</th>
             <th scope="col">Статус</th>
-            <th scope="col" className="hide-m">
+            <th scope="col" className="hide-m r">
               Заявок
             </th>
             {isAdmin && (

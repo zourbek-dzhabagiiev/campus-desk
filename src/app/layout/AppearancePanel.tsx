@@ -75,20 +75,26 @@ function PhotoUpload() {
   };
 
   return (
-    <>
-      <label className="wall-file">
-        Загрузить своё фото — JPEG, PNG или WebP до 15 МБ
+    <div className="wall-file">
+      <label className="btn sm">
+        <Icon name="image" size="s" />
+        Загрузить своё фото
         <input
           id="wall-file"
           type="file"
+          className="sr-only"
           accept="image/jpeg,image/png,image/webp"
+          aria-describedby="wall-file-hint"
           onChange={e => {
             void upload(e.target.files?.[0]);
             e.target.value = '';
           }}
         />
       </label>
-    </>
+      <p className="tiny muted" id="wall-file-hint">
+        JPEG, PNG или WebP до 15 МБ
+      </p>
+    </div>
   );
 }
 

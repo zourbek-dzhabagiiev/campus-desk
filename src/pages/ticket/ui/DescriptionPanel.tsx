@@ -3,6 +3,8 @@ import type { Ticket } from '@/entities/ticket';
 
 /* Описание и итоги работы: что сделано, причина отмены, оценка заявителя */
 export function DescriptionPanel({ ticket: t }: { ticket: Ticket }) {
+  /* После переоткрытия результат остаётся в заявке, но относится уже к прошлому выполнению */
+  const current = t.status === 'done' || t.status === 'closed';
   return (
     <Panel title="Описание">
       <div className="pb stack">
@@ -15,10 +17,10 @@ export function DescriptionPanel({ ticket: t }: { ticket: Ticket }) {
         )}
         {t.location_detail && <p className="small muted">Место: «{t.location_detail}»</p>}
         {t.resolution && (
-          <div className="note ok">
-            <Icon name="circle-check" />
+          <div className={current ? 'note ok' : 'note past'}>
+            <Icon name={current ? 'circle-check' : 'rotate-ccw'} />
             <span>
-              <b>Что сделано.</b> {t.resolution}
+              <b>{current ? 'Что сделано.' : 'В прошлый раз сделано.'}</b> {t.resolution}
             </span>
           </div>
         )}

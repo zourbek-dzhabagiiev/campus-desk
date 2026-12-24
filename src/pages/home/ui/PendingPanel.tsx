@@ -7,7 +7,7 @@ export function PendingPanel({ users }: { users: readonly User[] }) {
     <Panel title="Ждут подтверждения" count={users.length}>
       <div className="rows">
         {users.map(u => (
-          <div key={u.id} className="rowi">
+          <div key={u.id} className="rowi short">
             <span className="flex-center-10">
               <Avatar name={u.name} />
               <span className="d-grid">

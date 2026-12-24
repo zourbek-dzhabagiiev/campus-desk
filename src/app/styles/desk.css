@@ -331,6 +331,9 @@ hr {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
 }
+.grid.even {
+  align-items: stretch;
+}
 
 /* ================================================================ фон */
 .scene {
@@ -540,11 +543,13 @@ body.has-photo .scene {
   transition: opacity 0.2s;
 }
 .me-t b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-size: 13.5px;
   font-weight: 600;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .me-t small {
   font-size: 12px;
@@ -1088,6 +1093,9 @@ select.inp optgroup {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px 16px;
 }
+.fgrid > .field {
+  align-content: start;
+}
 .fgrid .full {
   grid-column: 1 / -1;
 }
@@ -1293,7 +1301,8 @@ select.inp optgroup {
   font-weight: 600;
   background: none;
 }
-.tab .n {
+.tab .n,
+.seg .n {
   display: inline-grid;
   place-items: center;
   min-width: 22px;
@@ -1433,6 +1442,10 @@ select.inp optgroup {
 .note > .ic {
   margin-top: 2px;
 }
+.note.past {
+  background: var(--fill2);
+  color: var(--ink2);
+}
 .note.ok {
   background: var(--ok-soft);
 }
@@ -1551,6 +1564,9 @@ table.tbl {
 .tbl .r {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+.tbl td .btn + .btn {
+  margin-left: 8px;
 }
 .tbl .tl {
   display: flex;
@@ -1673,6 +1689,10 @@ table.tbl {
   min-height: 40px;
   padding-block: 8px;
 }
+.filt-row select.inp {
+  padding-inline: 12px 32px;
+  background-position: right 10px center;
+}
 .filt-box {
   container-type: inline-size;
 }
@@ -1685,6 +1705,12 @@ table.tbl {
   }
   @container (max-width: 717px) {
     .filt-row:has(> .field:nth-child(4):last-of-type) > .field {
+      flex-basis: 40%;
+    }
+  }
+  /* В узкой колонке (планшет) в трети ряда названия фильтров обрезаются */
+  @container (max-width: 560px) {
+    .filt-row:has(> .field:nth-child(5)) > .field {
       flex-basis: 40%;
     }
   }
@@ -2017,6 +2043,7 @@ button.file {
   background: none;
   color: inherit;
   font: inherit;
+  font-size: 12px;
   text-align: left;
 }
 .file .th {
@@ -3157,7 +3184,9 @@ dialog.dlg.out::backdrop {
   aspect-ratio: 16 / 10;
   border-radius: 12px;
   border: 2px solid transparent;
-  background: var(--canvas) center / cover;
+  background: var(--canvas);
+  background-position: center;
+  background-size: cover;
   transition:
     border-color 0.2s,
     box-shadow 0.25s,
@@ -3179,14 +3208,14 @@ dialog.dlg.out::backdrop {
 }
 .wall-file {
   display: grid;
-  gap: 6px;
+  justify-items: start;
+  gap: 8px;
   margin-top: 16px;
-  font-size: 12.5px;
-  color: var(--ink3);
 }
-.wall-file input {
-  max-width: 100%;
-  color: var(--ink2);
+.btn:has(input:focus-visible),
+.drop:has(input:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
 .bgpick {
   display: grid;
@@ -3242,6 +3271,9 @@ dialog.dlg.out::backdrop {
   background-clip: text;
   color: transparent;
   text-shadow: none;
+  /* Градиент обрезается по рамке блока: без запаса снизу пропадает хвост «у» */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
 }
 .auth-hero p {
   max-width: 34ch;
@@ -4235,7 +4267,8 @@ dialog.dlg.out::backdrop {
   color: var(--ink3);
   opacity: 1;
 } /* было браузерное серое 3,6:1 */
-.tab .n {
+.tab .n,
+.seg .n {
   color: var(--ink);
 }
 [data-theme='light'] .avatar {
@@ -4392,6 +4425,13 @@ dialog.dlg.out::backdrop {
     .rows .rowi:has(.rl) .r {
       padding-left: 48px;
     } /* под текстом, после значка категории 36 + 12 px */
+    /* Строке с одной короткой кнопкой хватает места и в узкой колонке */
+    .rows .rowi.short {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .rows .rowi.short .r {
+      justify-content: flex-end;
+    }
   }
 }
 .rowi .t {
@@ -4405,6 +4445,10 @@ dialog.dlg.out::backdrop {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+}
+.bar:not(.load) > span:first-child {
+  flex: 1;
+  min-width: 0;
 }
 .bar .who {
   white-space: nowrap;
@@ -4571,5 +4615,71 @@ dialog.dlg.out::backdrop {
   }
   .top:has(.crumbs .num) {
     gap: 4px;
+  }
+}
+
+.dl dd a.small {
+  display: inline-block;
+  padding-block: 8px;
+  margin-bottom: -8px;
+}
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+@media (max-width: 760px) {
+  .check,
+  .switch {
+    min-height: 40px;
+  }
+  .check {
+    align-items: center;
+  }
+  .seg > a,
+  .seg > label,
+  .seg > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .page > .row-flex > .seg:has(input[name='report-period']) {
+    width: 100%;
+  }
+  /* Одинокая кнопка копирования ссылки встаёт рядом с заголовком, а не отдельной строкой */
+  .phead:has(> .phead-a > .ibtn):not(:has(> .phead-a > .btn:not([data-a]))) {
+    flex-wrap: nowrap;
+    align-items: center;
+
+    .phead-t {
+      flex: 0 1 auto;
+    }
+  }
+  /* Без нижней панели отступ под неё не нужен */
+  body:not(:has(.tabbar)) {
+    .page {
+      padding-bottom: 32px;
+    }
+    .page.has-mbar {
+      padding-bottom: 96px;
+    }
+    .mbar {
+      bottom: calc(12px + env(safe-area-inset-bottom) * 0.6);
+    }
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .page > .row-flex > .search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 374px) {
+  .page > .row-flex > .seg:has(input[name='report-period']) > label {
+    min-width: 0;
+    padding: 0 2px;
+    font-size: 12.5px;
+    white-space: nowrap;
   }
 }

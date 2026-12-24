@@ -20,6 +20,7 @@ export function MeButton({ me, variant }: MeButtonProps) {
         className={variant === 'card' ? 'me-card me-btn' : 'me-mini me-btn'}
         aria-haspopup="menu"
         aria-expanded={anchor !== null}
+        title={me.name}
         onClick={toggle}
       >
         <Avatar name={me.name} />

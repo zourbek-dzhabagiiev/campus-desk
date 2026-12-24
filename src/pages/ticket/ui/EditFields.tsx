@@ -41,7 +41,10 @@ export function EditFields({ ticket, refs, form, withPriority, onChange }: EditF
         )}
       </Field>
       {withPriority && (
-        <Field label="Срочность">
+        <Field
+          label="Срочность"
+          hint={`Реакция ${PRIORITY[form.priority].sla[0]} ч, выполнение ${PRIORITY[form.priority].sla[1]} ч`}
+        >
           {c => (
             <select
               {...c}
@@ -51,7 +54,7 @@ export function EditFields({ ticket, refs, form, withPriority, onChange }: EditF
             >
               {PRIORITIES.map(([key, p]) => (
                 <option key={key} value={key}>
-                  {p.l} — реакция {p.sla[0]} ч, выполнение {p.sla[1]} ч
+                  {p.l}
                 </option>
               ))}
             </select>
