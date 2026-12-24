@@ -1,6 +1,7 @@
 import { nextStep, slaOf, type Ticket } from '@/entities/ticket';
 import type { Me, User } from '@/shared/auth';
 import type { UserId } from '@/shared/config';
+import { isApplicant } from '@/entities/user';
 import { SlaBox } from './SlaBox';
 import { StepsList } from './StepsList';
 import {
@@ -22,8 +23,9 @@ export function NextStepPanel({ ticket: t, me, findUser }: NextStepPanelProps) {
   const sla = slaOf(t);
   const step = nextStep(t, me, findUser);
   const note = nextStepNote(step, t.cancel_reason);
+  const breached = isSlaBreached(sla) && !isApplicant(me);
   return (
-    <section className={isSlaBreached(sla) ? 'panel now bad' : 'panel now'} aria-labelledby="nowH">
+    <section className={breached ? 'panel now bad' : 'panel now'} aria-labelledby="nowH">
       <div className="top2">
         <div className="step">
           <span className="lbl" id="nowH">

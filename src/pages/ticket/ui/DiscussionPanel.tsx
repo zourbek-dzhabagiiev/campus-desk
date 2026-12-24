@@ -2,8 +2,8 @@ import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Panel, Tabs, type TabItem, tabPanelProps } from '@/shared/ui';
 import { isTerminal } from '@/shared/config';
-import { can, useDirectory } from '@/entities/user';
-import { canComment, type Ticket } from '@/entities/ticket';
+import { can, useDirectory, type UserDirectory } from '@/entities/user';
+import { canComment, type Comment, type Ticket } from '@/entities/ticket';
 import type { Me } from '@/shared/auth';
 import { Chat } from './Chat';
 import { visibleComments } from '../model/comments';
@@ -26,6 +26,36 @@ function useDiscussionTab(): [DiscussionTab, (tab: DiscussionTab) => void] {
     setParams(copy, { replace: true });
   };
   return [tab, select];
+}
+
+interface ChatTabProps {
+  ticket: Ticket;
+  me: Me;
+  comments: readonly Comment[];
+  directory: UserDirectory;
+}
+
+function ChatTab({ ticket, me, comments, directory }: ChatTabProps) {
+  const allowed = canComment(ticket, me);
+  return (
+    <>
+      <Chat
+        comments={comments}
+        directory={directory}
+        meId={me.id}
+        context={{ ticket, canComment: allowed }}
+      />
+      {allowed ? (
+        <Composer key={ticket.id} ticket={ticket} staff={can.staff(me)} />
+      ) : (
+        <p className="hint mt-12">
+          {isTerminal(ticket)
+            ? 'Заявка закрыта, обсуждение только для чтения.'
+            : 'Комментировать могут заявитель, исполнитель и администратор.'}
+        </p>
+      )}
+    </>
+  );
 }
 
 export function DiscussionPanel({ ticket, me }: { ticket: Ticket; me: Me }) {
@@ -61,18 +91,7 @@ export function DiscussionPanel({ ticket, me }: { ticket: Ticket; me: Me }) {
         {tab === 'log' ? (
           <Journal entries={entries} />
         ) : (
-          <>
-            <Chat comments={comments} directory={directory} meId={me.id} />
-            {canComment(ticket, me) ? (
-              <Composer key={ticket.id} ticket={ticket} staff={staff} />
-            ) : (
-              <p className="hint mt-12">
-                {isTerminal(ticket)
-                  ? 'Заявка закрыта, обсуждение только для чтения.'
-                  : 'Комментировать могут заявитель, исполнитель и диспетчер.'}
-              </p>
-            )}
-          </>
+          <ChatTab ticket={ticket} me={me} comments={comments} directory={directory} />
         )}
       </div>
     </Panel>

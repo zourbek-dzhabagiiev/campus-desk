@@ -1,13 +1,18 @@
 export const ROLES = {
   employee: 'Заявитель',
   executor: 'Исполнитель',
-  dispatcher: 'Диспетчер',
+  dispatcher: 'Администратор',
   manager: 'Руководитель',
   admin: 'Администратор',
   guest: 'Гость',
 } as const;
 
 export type Role = keyof typeof ROLES;
+
+/* «admin» и «dispatcher» подписаны одинаково — в списках подпись не повторяется */
+export const roleLabels = (roles: readonly Role[]): string[] => [
+  ...new Set(roles.map(r => ROLES[r])),
+];
 
 export const ADMIN_ROLES = ['admin', 'dispatcher', 'manager'] as const satisfies readonly Role[];
 export const STAFF_ROLES = ['executor', ...ADMIN_ROLES] as const satisfies readonly Role[];

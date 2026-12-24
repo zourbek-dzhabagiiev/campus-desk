@@ -59,6 +59,14 @@ describe('nextStep', () => {
     });
   });
 
+  it('done: заявителю своей заявки — его ход', () => {
+    expect(nextStep(makeTicket({ status: 'done', applicant: 10 }), applicant, find)).toEqual({
+      what: 'Работы выполнены, проверить и принять',
+      who: 'Заявитель',
+      mine: true,
+    });
+  });
+
   it('closed: с оценкой и без', () => {
     expect(nextStep(makeTicket({ status: 'closed', rating: 4 }), admin, find).what).toBe(
       'Закрыта с оценкой 4 из 5',

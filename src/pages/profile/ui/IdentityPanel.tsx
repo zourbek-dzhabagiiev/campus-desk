@@ -1,5 +1,5 @@
 import { Avatar, BusyButton, Field } from '@/shared/ui';
-import { ROLES } from '@/shared/config';
+import { roleLabels } from '@/shared/config';
 import type { Me } from '@/shared/auth';
 import { visibleRoles } from '@/entities/user';
 import { useProfileForm } from '../model/use-profile-form';
@@ -45,9 +45,7 @@ function ProfileForm({ me }: { me: Me }) {
 }
 
 export function IdentityPanel({ me }: { me: Me }) {
-  const roles = visibleRoles(me.roles)
-    .map(r => ROLES[r])
-    .join(', ');
+  const roles = roleLabels(visibleRoles(me.roles)).join(', ');
   return (
     <section className="panel pad grid-14" aria-labelledby="pH">
       <div className="row-flex">

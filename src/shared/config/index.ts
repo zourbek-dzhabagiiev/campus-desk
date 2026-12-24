@@ -11,6 +11,7 @@ export {
   type PickableRole,
   type Role,
   ROLES,
+  roleLabels,
   STAFF_ROLES,
   type UserStatus,
 } from './roles';

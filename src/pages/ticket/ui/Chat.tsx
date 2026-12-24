@@ -1,6 +1,7 @@
 import { Avatar, Icon } from '@/shared/ui';
 import { ago } from '@/shared/lib/format';
 import type { Comment } from '@/entities/ticket';
+import { emptyChatText, type ChatContext } from '../model/comments';
 import type { UserId } from '@/shared/config';
 import { findUser, type UserDirectory } from '@/entities/user';
 
@@ -8,11 +9,12 @@ interface ChatProps {
   comments: readonly Comment[];
   directory: UserDirectory;
   meId: UserId;
+  context: ChatContext;
 }
 
-export function Chat({ comments, directory, meId }: ChatProps) {
+export function Chat({ comments, directory, meId, context }: ChatProps) {
   if (!comments.length) {
-    return <p className="small muted">Пока тихо. Здесь можно уточнить детали с исполнителем.</p>;
+    return <p className="small muted">{emptyChatText(context, meId)}</p>;
   }
   return (
     <div className="chat">

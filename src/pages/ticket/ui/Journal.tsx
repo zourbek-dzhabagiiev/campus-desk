@@ -25,22 +25,24 @@ export function Journal({ entries }: { entries: readonly JournalEntry[] }) {
           <span className="ei">
             <Icon name={e.icon} size="s" />
           </span>
-          <span className="et">
-            {e.actor ? (
-              <>
-                <b>{e.actor}</b> {e.text}
-              </>
-            ) : (
-              <b>{e.text}</b>
-            )}
-          </span>
-          {e.change.length > 0 && (
-            <span className="ech">
-              <Change parts={e.change} />
+          <div className="eb">
+            <span className="et">
+              {e.actor ? (
+                <>
+                  <b>{e.actor}</b> {e.text}
+                </>
+              ) : (
+                <b>{e.text}</b>
+              )}
             </span>
-          )}
-          {e.comment && <span className="ech">«{e.comment}»</span>}
-          <span className="em num">{when(e.at)}</span>
+            {e.change.length > 0 && (
+              <span className="ech">
+                <Change parts={e.change} />
+              </span>
+            )}
+            {e.comment && <span className="ech">«{e.comment}»</span>}
+            <span className="em num">{when(e.at)}</span>
+          </div>
         </li>
       ))}
     </ol>

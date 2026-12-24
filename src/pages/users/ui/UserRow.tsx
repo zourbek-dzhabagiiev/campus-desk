@@ -1,5 +1,5 @@
 import { Avatar } from '@/shared/ui';
-import { ROLES } from '@/shared/config';
+import { roleLabels } from '@/shared/config';
 import type { User } from '@/shared/auth';
 import { visibleRoles } from '@/entities/user';
 import type { UserAction } from '../model/actions';
@@ -64,9 +64,9 @@ export function UserRow({ user, isMe, tickets, actions, onAction }: UserRowProps
       </td>
       <td>
         <span className="row-flex gap-4">
-          {visibleRoles(user.roles).map(r => (
-            <span key={r} className="tag">
-              {ROLES[r]}
+          {roleLabels(visibleRoles(user.roles)).map(label => (
+            <span key={label} className="tag">
+              {label}
             </span>
           ))}
         </span>

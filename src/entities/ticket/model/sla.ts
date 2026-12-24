@@ -104,7 +104,7 @@ export interface NextStep {
   mine: boolean;
 }
 
-type StepTicket = Pick<Ticket, 'status' | 'assignee' | 'rating'>;
+type StepTicket = Pick<Ticket, 'status' | 'applicant' | 'assignee' | 'rating'>;
 
 export function nextStep(
   t: StepTicket,
@@ -123,6 +123,8 @@ export function nextStep(
     case 'in_progress':
       return { what: 'Выполнить работы', who: assignee?.name, mine: isMyTurn };
     case 'done':
+      if (isApplicant(me) && t.applicant === me?.id)
+        return { what: 'Работы выполнены, проверить и принять', who: 'Заявитель', mine: true };
       return {
         what: 'Работы выполнены, проверить и закрыть',
         who: 'Администратор',
