@@ -47,7 +47,7 @@ export function FilesPanel({ ticket, me }: FilesPanelProps) {
         ) : (
           <p className="small muted">
             {kind
-              ? ticket.assignee === me.id
+              ? kind === 'after'
                 ? 'Файлов пока нет. Добавьте фото, чтобы показать результат работы.'
                 : 'Файлов пока нет. Фото помогает исполнителю взять нужные запчасти.'
               : 'Файлов нет.'}
