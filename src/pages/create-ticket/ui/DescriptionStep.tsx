@@ -42,6 +42,8 @@ export function DescriptionStep({ draft, categories, errors, onChange }: Descrip
             value={draft.desc}
             placeholder="Когда началось, что уже пробовали, как попасть в помещение"
             onChange={e => onChange({ desc: e.target.value })}
+            /* при Tab браузер показывает в textarea только курсор, низ поля остаётся под .formbar */
+            onKeyUp={e => e.key === 'Tab' && e.currentTarget.scrollIntoView({ block: 'nearest' })}
           />
         )}
       </Field>
