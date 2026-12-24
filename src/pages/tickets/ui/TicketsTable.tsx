@@ -44,7 +44,7 @@ export function TicketsTable(props: TicketsTableProps) {
                 Исполнитель
               </th>
             )}
-            <th scope="col" className="hide-m">
+            <th scope="col" className="hide-m c-created">
               Создана
             </th>
           </tr>
