@@ -3448,8 +3448,11 @@ dialog.dlg.out::backdrop {
   .top .theme-toggle {
     display: none;
   } /* на телефоне тема — в меню профиля, шапка и так тесная */
-  .search {
+  .top .search {
     display: none;
+  }
+  .page .search {
+    width: 100%;
   }
   .top.searching .search {
     display: flex;
