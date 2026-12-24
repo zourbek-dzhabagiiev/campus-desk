@@ -3304,15 +3304,29 @@ dialog.dlg.out::backdrop {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-@media (min-width: 1101px) and (max-width: 1279px) {
-  .tbl.cards .c-created {
-    display: none;
+/* Табличный вид: что убрать, решает ширина самой таблицы — боковое меню сворачивается */
+@media (min-width: 1101px) {
+  .tblw {
+    container-type: inline-size;
   }
-  .tbl.cards:has(.xsteps) :is(th, td) {
-    padding-inline: 8px;
+  @container (max-width: 1099px) {
+    .tbl.cards .c-created {
+      display: none;
+    }
   }
-  .tbl.cards .xsteps.sm .xstep {
-    padding-inline: 6px;
+  @container (max-width: 960px) {
+    .tbl.cards :is(th, td) {
+      padding-inline: 8px;
+    }
+    .tbl.cards td.c-main {
+      min-width: 200px;
+    }
+    .tbl.cards td.c-due {
+      min-width: 140px;
+    }
+    .tbl.cards .xsteps.sm .xstep {
+      padding-inline: 6px;
+    }
   }
 }
 @media (max-width: 1100px) {
