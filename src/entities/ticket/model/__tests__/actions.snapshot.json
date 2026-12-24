@@ -475,56 +475,56 @@
   ],
   "admin:reopened:me:0:mine": [
     "Назначить исполнителя|assign|p|user-plus",
-    "Взять в работу|start|p|play",
+    "Взять в работу|start||play",
     "Изменить заявку|edit||pencil",
     "Связать с заявкой|link||link",
     "Отменить заявку|cancel|d|ban"
   ],
   "admin:reopened:me:0:foreign": [
     "Назначить исполнителя|assign|p|user-plus",
-    "Взять в работу|start|p|play",
+    "Взять в работу|start||play",
     "Изменить заявку|edit||pencil",
     "Связать с заявкой|link||link",
     "Отменить заявку|cancel|d|ban"
   ],
   "admin:reopened:me:1:mine": [
     "Назначить исполнителя|assign|p|user-plus",
-    "Взять в работу|start|p|play",
+    "Взять в работу|start||play",
     "Изменить заявку|edit||pencil",
     "Связать с заявкой|link||link",
     "Отменить заявку|cancel|d|ban"
   ],
   "admin:reopened:me:1:foreign": [
     "Назначить исполнителя|assign|p|user-plus",
-    "Взять в работу|start|p|play",
+    "Взять в работу|start||play",
     "Изменить заявку|edit||pencil",
     "Связать с заявкой|link||link",
     "Отменить заявку|cancel|d|ban"
   ],
   "admin:reopened:other:0:mine": [
     "Назначить исполнителя|assign|p|user-plus",
-    "Взять в работу|start|p|play",
+    "Взять в работу|start||play",
     "Изменить заявку|edit||pencil",
     "Связать с заявкой|link||link",
     "Отменить заявку|cancel|d|ban"
   ],
   "admin:reopened:other:0:foreign": [
     "Назначить исполнителя|assign|p|user-plus",
-    "Взять в работу|start|p|play",
+    "Взять в работу|start||play",
     "Изменить заявку|edit||pencil",
     "Связать с заявкой|link||link",
     "Отменить заявку|cancel|d|ban"
   ],
   "admin:reopened:other:1:mine": [
     "Назначить исполнителя|assign|p|user-plus",
-    "Взять в работу|start|p|play",
+    "Взять в работу|start||play",
     "Изменить заявку|edit||pencil",
     "Связать с заявкой|link||link",
     "Отменить заявку|cancel|d|ban"
   ],
   "admin:reopened:other:1:foreign": [
     "Назначить исполнителя|assign|p|user-plus",
-    "Взять в работу|start|p|play",
+    "Взять в работу|start||play",
     "Изменить заявку|edit||pencil",
     "Связать с заявкой|link||link",
     "Отменить заявку|cancel|d|ban"

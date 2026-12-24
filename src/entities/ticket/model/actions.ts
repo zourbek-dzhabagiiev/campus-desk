@@ -52,8 +52,13 @@ export const ACTIONS: readonly ActionRule[] = [
   },
   {
     role: 'admin',
-    when: t => Boolean(t.assignee) && isReadyToStart(t),
+    when: t => Boolean(t.assignee) && isReadyToStart(t) && !isAwaitingAssignee(t),
     action: { key: 'start', label: 'Взять в работу', icon: 'play', primary: true },
+  },
+  {
+    role: 'admin',
+    when: t => Boolean(t.assignee) && isReadyToStart(t) && isAwaitingAssignee(t),
+    action: { key: 'start', label: 'Взять в работу', icon: 'play' },
   },
   {
     role: 'admin',
