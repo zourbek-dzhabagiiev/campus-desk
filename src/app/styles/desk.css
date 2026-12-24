@@ -2406,6 +2406,10 @@ button.file:hover .th {
 .drop.over > .ic {
   translate: 0 -3px;
 }
+/* Фокус получает скрытый input у верхнего края зоны: запас снизу, чтобы прокрутка показала её целиком */
+.drop input {
+  scroll-margin-bottom: 170px;
+}
 .thumbs {
   display: flex;
   flex-wrap: wrap;
@@ -2532,6 +2536,15 @@ button.file:hover .th {
 .formbar .err {
   margin-right: auto;
   padding-left: 8px;
+}
+/* Пустой live-регион остаётся в DOM, но не занимает места в строке */
+.formbar .err:empty {
+  position: absolute;
+  padding: 0;
+}
+/* Поле в фокусе прокручивается так, чтобы не оказаться под липкими шапкой и панелью формы */
+html:has(.formbar) {
+  scroll-padding: 90px 0 100px;
 }
 .stars {
   display: flex;
@@ -3621,7 +3634,18 @@ dialog.dlg.out::backdrop {
     grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   }
   .formbar {
-    bottom: 92px;
+    bottom: calc(84px + env(safe-area-inset-bottom) * 0.6);
+    flex-wrap: wrap;
+    padding: 6px;
+  }
+  .formbar .err:not(:empty) {
+    flex-basis: 100%;
+  }
+  .formbar .btn.pri {
+    flex: 1;
+  }
+  html:has(.formbar) {
+    scroll-padding: 76px 0 160px;
   }
   .tabbar {
     position: fixed;
@@ -4417,6 +4441,15 @@ dialog.dlg.out::backdrop {
   }
   .xstep {
     white-space: nowrap;
+  }
+  .xsteps.sm .xstep {
+    padding-inline: 5px;
+  }
+  .formbar .btn {
+    padding-inline: 10px;
+  }
+  .formbar .btn .ic {
+    display: none;
   }
   /* Полный номер заявки не помещается рядом со словом «Заявки»: ссылка становится стрелкой «назад» */
   .crumbs:has(.num) {
