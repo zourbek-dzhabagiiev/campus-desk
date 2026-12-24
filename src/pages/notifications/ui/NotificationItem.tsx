@@ -2,16 +2,22 @@ import { Link } from 'react-router-dom';
 import { Icon } from '@/shared/ui';
 import { ago } from '@/shared/lib/format';
 import type { AppNotification } from '@/shared/api';
-import { notificationIcon, notificationText } from '../model/copy';
+import { notificationIcon, notificationText, quotedTitle } from '../model/copy';
 
 interface NotificationItemProps {
   notification: AppNotification;
   /* Название заявки из списка; пока список не загрузился, подходит текст из самого уведомления */
   ticketTitle: string;
+  admin: boolean;
   onOpen: (n: AppNotification) => void;
 }
 
-export function NotificationItem({ notification: n, ticketTitle, onOpen }: NotificationItemProps) {
+export function NotificationItem({
+  notification: n,
+  ticketTitle,
+  admin,
+  onOpen,
+}: NotificationItemProps) {
   const body = (
     <>
       <span className="ni">
@@ -19,8 +25,8 @@ export function NotificationItem({ notification: n, ticketTitle, onOpen }: Notif
       </span>
       <span className="nx">
         {!n.read && <span className="sr-only">Непрочитанное. </span>}
-        {notificationText(n)}
-        {ticketTitle ? `: «${ticketTitle}»` : ''}
+        {notificationText(n, admin)}
+        {ticketTitle ? `: ${quotedTitle(ticketTitle)}` : ''}
       </span>
       {n.read ? <span /> : <span className="dot" aria-hidden="true" />}
       <span className="nm">

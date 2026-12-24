@@ -7,10 +7,17 @@ interface NotificationsFeedProps {
   list: readonly AppNotification[];
   filter: NotificationFilter;
   titleOf: (n: AppNotification) => string;
+  admin: boolean;
   onOpen: (n: AppNotification) => void;
 }
 
-export function NotificationsFeed({ list, filter, titleOf, onOpen }: NotificationsFeedProps) {
+export function NotificationsFeed({
+  list,
+  filter,
+  titleOf,
+  admin,
+  onOpen,
+}: NotificationsFeedProps) {
   const groups = groupByDay(list);
   if (!groups.length)
     return (
@@ -30,6 +37,7 @@ export function NotificationsFeed({ list, filter, titleOf, onOpen }: Notificatio
               key={n.id}
               notification={n}
               ticketTitle={titleOf(n)}
+              admin={admin}
               onOpen={onOpen}
             />
           ))}

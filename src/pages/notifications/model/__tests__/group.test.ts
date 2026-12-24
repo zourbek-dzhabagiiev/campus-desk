@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NOW, hoursFromNow } from '@/entities/ticket/testing';
 import type { AppNotification } from '@/shared/api';
-import { notificationIcon, notificationText } from '../copy';
+import { notificationIcon, notificationText, quotedTitle } from '../copy';
 import { applyFilter, groupByDay, parseFilter } from '../group';
 
 beforeEach(() => vi.useFakeTimers({ now: NOW }));
@@ -68,6 +68,19 @@ describe('тексты уведомлений', () => {
 
   it('у назначения без заголовка берётся название типа', () => {
     expect(notificationText({ title: '', type: 'ticket_assigned' })).toBe('Назначен исполнитель');
+  });
+
+  it('администратора не просят оценить чужую работу', () => {
+    expect(notificationText({ title: '', type: 'ticket_completed' }, true)).toBe(
+      'Работы выполнены — ждут приёмки',
+    );
+    expect(notificationText({ title: '', type: 'ticket_completed' })).toBe(
+      'Работы выполнены — примите и оцените',
+    );
+  });
+
+  it('кавычки внутри названия заявки становятся вложенными', () => {
+    expect(quotedTitle('Душно в кластере «Река»')).toBe('«Душно в кластере „Река“»');
   });
 
   it('значок неизвестного типа — колокольчик', () => {

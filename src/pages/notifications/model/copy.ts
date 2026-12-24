@@ -27,7 +27,19 @@ const TYPE_VIEW: Record<NotificationType, TypeView> = {
 export const notificationIcon = (type: NotificationType): IconName =>
   (TYPE_VIEW as Partial<Record<string, TypeView>>)[type]?.icon ?? 'bell';
 
-export function notificationText(n: Pick<AppNotification, 'title' | 'type'>): string {
+/* Администратор получает уведомления по всем заявкам, а принимает работу обычно заявитель */
+const ADMIN_TEXT: Partial<Record<string, string>> = {
+  ticket_completed: 'Работы выполнены — ждут приёмки',
+};
+
+export const quotedTitle = (title: string): string =>
+  `«${title.replaceAll('«', '„').replaceAll('»', '“')}»`;
+
+export function notificationText(
+  n: Pick<AppNotification, 'title' | 'type'>,
+  admin = false,
+): string {
   const known = (TYPE_VIEW as Partial<Record<string, TypeView>>)[n.type];
-  return n.title || known?.text || NOTIFICATION_TYPE[n.type] || '';
+  const own = admin ? ADMIN_TEXT[n.type] : undefined;
+  return n.title || own || known?.text || NOTIFICATION_TYPE[n.type] || '';
 }

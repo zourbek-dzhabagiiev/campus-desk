@@ -3,6 +3,8 @@ import { useToast, useFailToast, Page } from '@/shared/ui';
 import { plural } from '@/shared/lib/format';
 import { type AppNotification, useMarkAllRead, useMarkRead } from '@/shared/api';
 import type { Ticket } from '@/entities/ticket';
+import { useSession } from '@/shared/auth';
+import { isAdmin } from '@/entities/user';
 import { applyFilter, parseFilter } from '../model/group';
 import { NotificationsBar } from './NotificationsBar';
 import { NotificationsFeed } from './NotificationsFeed';
@@ -18,6 +20,7 @@ function subtitle(unread: number): string {
 }
 
 export function NotificationsView({ list, tickets }: NotificationsViewProps) {
+  const { me } = useSession();
   const [params] = useSearchParams();
   const filter = parseFilter(params.get('f'));
   const toast = useToast();
@@ -49,6 +52,7 @@ export function NotificationsView({ list, tickets }: NotificationsViewProps) {
         list={applyFilter(list, filter)}
         filter={filter}
         titleOf={titleOf}
+        admin={isAdmin(me)}
         onOpen={open}
       />
     </Page>
