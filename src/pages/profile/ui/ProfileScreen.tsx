@@ -1,11 +1,11 @@
-import { Page } from '@/shared/ui';
+import { Icon, Page } from '@/shared/ui';
 import { useSession } from '@/shared/auth';
 import { IdentityPanel } from './IdentityPanel';
 import { LookPanel } from './LookPanel';
 import { NotifyPanel } from './NotifyPanel';
 
 export function ProfileScreen() {
-  const { me } = useSession();
+  const { me, logout } = useSession();
   if (!me) return null;
 
   return (
@@ -15,7 +15,15 @@ export function ProfileScreen() {
           <IdentityPanel key={me.id} me={me} />
           <LookPanel />
         </div>
-        <NotifyPanel me={me} />
+        <div className="stack">
+          <NotifyPanel me={me} />
+          <div>
+            <button type="button" className="btn" onClick={() => void logout()}>
+              <Icon name="log-out" />
+              Выйти
+            </button>
+          </div>
+        </div>
       </div>
     </Page>
   );

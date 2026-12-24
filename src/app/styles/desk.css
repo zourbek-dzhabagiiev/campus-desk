@@ -784,7 +784,7 @@ body.has-photo .scene {
   backdrop-filter: blur(var(--blur)) saturate(1.25);
 }
 .panel.pad {
-  padding: 20px 22px;
+  padding: 20px;
 }
 .panel.over {
   outline: 2px dashed var(--brand);
@@ -1018,11 +1018,14 @@ body.has-photo .scene {
   gap: 7px;
   min-width: 0;
 }
-.field > span,
+.field > span:not(.hint),
 .flabel {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--ink2);
+}
+.field > .linkbtn {
+  justify-self: start;
 }
 .inp {
   width: 100%;
@@ -1529,6 +1532,12 @@ table.tbl {
   border-bottom: 1px solid var(--line2);
   vertical-align: middle;
 }
+.tbl :is(th, td):first-child {
+  padding-left: 20px;
+}
+.tbl :is(th, td):last-child {
+  padding-right: 20px;
+}
 .tbl tbody tr {
   position: relative;
   transition: background-color 0.2s;
@@ -1664,12 +1673,34 @@ table.tbl {
   min-height: 40px;
   padding-block: 8px;
 }
+.filt-box {
+  container-type: inline-size;
+}
+/* Пять фильтров, не входящих в ряд, делятся 3 + 2, четыре — 2 + 2: без одинокого поля */
+@media (min-width: 761px) {
+  @container (max-width: 889px) {
+    .filt-row:has(> .field:nth-child(5)) > .field {
+      flex-basis: 30%;
+    }
+  }
+  @container (max-width: 717px) {
+    .filt-row:has(> .field:nth-child(4):last-of-type) > .field {
+      flex-basis: 40%;
+    }
+  }
+}
 
 /* показатели */
 .kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
+}
+/* четыре показателя — в один ряд или два на два */
+@media (max-width: 1100px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .kpi {
   overflow: hidden;
@@ -1798,7 +1829,7 @@ a.kpi:hover {
 .now {
   display: grid;
   gap: 22px;
-  padding: 22px;
+  padding: 22px 20px;
 }
 .now.bad {
   border-color: color-mix(in srgb, var(--danger) 45%, transparent);
@@ -2121,7 +2152,8 @@ button.file:hover .th {
   position: relative;
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr);
-  gap: 2px 12px;
+  align-items: start;
+  gap: 12px;
   padding: 10px 0;
 }
 .ev:not(:last-child)::before {
@@ -2133,8 +2165,11 @@ button.file:hover .th {
   width: 1px;
   background: var(--line);
 }
+.ev .eb {
+  display: grid;
+  gap: 2px;
+}
 .ev .ei {
-  grid-row: span 3;
   display: grid;
   place-items: center;
   width: 30px;
@@ -2258,8 +2293,14 @@ button.file:hover .th {
 }
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(150px, 50% - 5px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+/* восемь категорий: 4 + 4 или по две, без неполного ряда */
+@container (min-width: 620px) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .tile {
   --cc: var(--brand);
@@ -2481,6 +2522,12 @@ button.file:hover .th {
 .pickc:hover {
   border-color: var(--line-strong);
 }
+fieldset > .err {
+  margin-bottom: 8px;
+}
+[aria-invalid='true'] .pickc {
+  border-color: var(--danger);
+}
 .pickc:has(input:checked) {
   border-color: var(--brand);
   background: var(--brand-soft);
@@ -2498,14 +2545,19 @@ button.file:hover .th {
   color: var(--ink3);
 }
 .qset {
+  container-type: inline-size;
   display: grid;
   gap: 14px;
 }
 .qplace {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 12px;
+}
+/* переключатель корпуса той же высоты, что и соседние поля: 44 px */
+.qplace .seg > label {
+  min-height: 34px;
 }
 .qplace .qfloor {
   width: 140px;
@@ -3329,13 +3381,20 @@ dialog.dlg.out::backdrop {
   }
   @container (max-width: 960px) {
     .tbl.cards :is(th, td) {
-      padding-inline: 8px;
+      padding-inline: 6px;
+    }
+    .tbl.cards :is(th, td):first-child {
+      padding-left: 20px;
+    }
+    .tbl.cards :is(th, td):last-child {
+      padding-right: 20px;
     }
     .tbl.cards td.c-main {
-      min-width: 200px;
+      width: auto;
+      min-width: 170px;
     }
     .tbl.cards td.c-due {
-      min-width: 140px;
+      min-width: 156px;
     }
     .tbl.cards .xsteps.sm .xstep {
       padding-inline: 6px;
@@ -3352,7 +3411,7 @@ dialog.dlg.out::backdrop {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 14px;
-    padding: 14px 18px;
+    padding: 14px 20px;
     border-bottom: 1px solid var(--line2);
   }
   .tbl.cards tr:last-child {
@@ -3393,6 +3452,36 @@ dialog.dlg.out::backdrop {
   .tbl.cards td:has(.xsteps),
   .tbl.cards td:has(.xsteps) + td {
     flex: 1 1 100%;
+  }
+}
+/* Карточки заявок на планшете: места хватает на номер, приоритет и исполнителя */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .tbl.tickets td.hide-m {
+    display: block;
+  }
+  .tbl.tickets td.c-created {
+    display: none;
+  }
+  .tbl.tickets td.c-main {
+    order: -2;
+  }
+  .tbl.tickets td.nmb,
+  .tbl.tickets td:has(.xsteps) {
+    order: -1;
+  }
+  /* у исполнителя номер встаёт после кнопок статуса, в строку с приоритетом и сроком */
+  .tbl.tickets tr:has(.xsteps) td.nmb {
+    order: 0;
+  }
+  .tbl.tickets td.c-due {
+    min-width: 0;
+  }
+  .tbl.tickets td:has(.xsteps) + td {
+    flex: 0 0 auto;
+  }
+  .tbl.tickets td.c-assignee::before {
+    content: 'Исполнитель: ';
+    color: var(--ink3);
   }
 }
 /* средние экраны: левый столбец сам НЕ сворачивается — подписи разделов видны целиком (сворачивает только кнопка) */
@@ -3520,6 +3609,12 @@ dialog.dlg.out::backdrop {
   .ph {
     padding: 14px 16px 8px;
   }
+  .pager,
+  .daygrp,
+  .nt,
+  .tbl.cards tr {
+    padding-inline: 16px;
+  }
   .pb {
     padding: 0 16px 16px;
   }
@@ -3528,7 +3623,7 @@ dialog.dlg.out::backdrop {
     padding: 14px 16px;
   }
   .rowi .r {
-    justify-items: start;
+    justify-content: flex-start;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -3538,7 +3633,6 @@ dialog.dlg.out::backdrop {
     grid-template-columns: minmax(0, 1fr);
   }
   .kpis {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
   .kpi {

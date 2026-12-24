@@ -2,7 +2,7 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Icon } from '@/shared/ui';
 import { can } from '@/entities/user';
-import { type Me, useSession } from '@/shared/auth';
+import type { Me } from '@/shared/auth';
 import { useNotificationPrefs } from '@/shared/api';
 import { NotifyForm } from './NotifyForm';
 
@@ -34,7 +34,6 @@ function useScrollToHash(ref: RefObject<HTMLElement | null>) {
 
 export function NotifyPanel({ me }: { me: Me }) {
   const panelRef = useRef<HTMLElement | null>(null);
-  const { logout } = useSession();
   const staff = can.notifications(me);
   useScrollToHash(panelRef);
 
@@ -46,20 +45,9 @@ export function NotifyPanel({ me }: { me: Me }) {
       aria-labelledby="nH"
     >
       <h2 id="nH" className="fs-15">
-        {staff ? 'Уведомления на почту' : 'Выход'}
+        {staff ? 'Уведомления на почту' : 'Уведомления'}
       </h2>
-      {staff ? (
-        <PrefsBody />
-      ) : (
-        <p className="small muted">О ходе заявки сообщит администратор. Здесь можно выйти.</p>
-      )}
-      <hr className="rule" />
-      <div className="row-flex">
-        <button type="button" className="btn ghost" onClick={() => void logout()}>
-          <Icon name="log-out" />
-          Выйти
-        </button>
-      </div>
+      {staff ? <PrefsBody /> : <p className="small muted">О ходе заявки сообщит администратор.</p>}
     </section>
   );
 }

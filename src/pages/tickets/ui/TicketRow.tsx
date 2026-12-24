@@ -60,7 +60,7 @@ export function TicketRow(props: TicketRowProps) {
         </td>
       )}
       {columns.assignee && (
-        <td className="hide-m">
+        <td className="hide-m c-assignee">
           {t.assignee ? assigneeName : <span className="muted">Не назначен</span>}
         </td>
       )}

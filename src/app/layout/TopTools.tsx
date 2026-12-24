@@ -37,7 +37,13 @@ export function TopTools({ me, current, searchable, onSearch }: TopToolsProps) {
   return (
     <div className="top-tools">
       {searchable && (
-        <button type="button" className="ibtn" aria-label="Поиск заявки" onClick={onSearch}>
+        <button
+          type="button"
+          id="searchBtn"
+          className="ibtn"
+          aria-label="Поиск заявки"
+          onClick={onSearch}
+        >
           <Icon name="search" />
         </button>
       )}

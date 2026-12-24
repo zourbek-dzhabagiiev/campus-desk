@@ -22,7 +22,7 @@ export function TicketsTable(props: TicketsTableProps) {
   const { tickets, total, viewLabel, columns, findUser, ...rowProps } = props;
   return (
     <div className="tblw">
-      <table className="tbl cards">
+      <table className="tbl cards tickets">
         <caption className="sr-only">
           {viewLabel}: {total} {plural(total, 'заявка', 'заявки', 'заявок')}
         </caption>
