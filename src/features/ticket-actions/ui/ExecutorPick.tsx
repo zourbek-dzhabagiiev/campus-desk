@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Avatar } from '@/shared/ui';
 import type { UserId } from '@/shared/config';
 import { loadText, type ExecutorLoad } from '../model/executor-load';
@@ -7,13 +8,24 @@ interface ExecutorPickProps {
   /* Нынешний исполнитель: выбрать его же нельзя */
   current: UserId | null;
   picked: string;
+  error: string;
   onPick: (id: string) => void;
 }
 
-export function ExecutorPick({ rows, current, picked, onPick }: ExecutorPickProps) {
+export function ExecutorPick({ rows, current, picked, error, onPick }: ExecutorPickProps) {
+  const errorId = useId();
   return (
-    <fieldset>
+    <fieldset
+      role="radiogroup"
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error ? errorId : undefined}
+    >
       <legend className="flabel">Исполнитель — первым самый свободный</legend>
+      {error ? (
+        <p className="err" id={errorId}>
+          {error}
+        </p>
+      ) : null}
       <div className="pick">
         {rows.map(({ user, ...load }) => {
           const id = String(user.id);

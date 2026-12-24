@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Dialog, Field } from '@/shared/ui';
 import {
   type Ticket,
@@ -9,6 +8,7 @@ import {
 } from '@/entities/ticket';
 import { REASON_COPY, type ReasonKey } from '../model/action-copy';
 import { useFinishAction } from '../model/use-finish-action';
+import { useRequiredText } from '../model/use-required-text';
 
 interface ReasonDialogProps {
   ticket: Ticket;
@@ -23,13 +23,13 @@ export function ReasonDialog({ ticket, kind, onClose }: ReasonDialogProps) {
   const reject = useRejectTicket();
   const reopen = useReopenTicket();
   const cancel = useCancelTicket();
-  const [text, setText] = useState('');
+  const field = useRequiredText();
 
   const run = { reject, exec_cancel: reject, reopen, cancel }[kind];
 
   const submit = async () => {
-    const reason = text.trim();
-    if (!reason && copy.empty) throw new Error(copy.empty);
+    const reason = field.text.trim();
+    if (!reason && copy.empty) return field.reject(copy.empty);
     const fresh = await run.mutateAsync({ id: ticket.id, reason });
     finish(copy.done, fresh);
   };
@@ -44,7 +44,7 @@ export function ReasonDialog({ ticket, kind, onClose }: ReasonDialogProps) {
       onClose={onClose}
     >
       <TicketLine ticket={ticket} />
-      <Field label={copy.label} hint={copy.hint}>
+      <Field label={copy.label} hint={copy.hint} error={field.error}>
         {control => (
           <textarea
             {...control}
@@ -52,8 +52,7 @@ export function ReasonDialog({ ticket, kind, onClose }: ReasonDialogProps) {
             rows={3}
             maxLength={copy.maxLength}
             placeholder={copy.placeholder}
-            value={text}
-            onChange={e => setText(e.target.value)}
+            {...field.control}
           />
         )}
       </Field>

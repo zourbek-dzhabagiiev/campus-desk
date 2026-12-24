@@ -19,18 +19,35 @@ interface AssignDialogProps {
   onClose: () => void;
 }
 
+function RosterState({ users, empty }: { users: ReturnType<typeof useUsers>; empty: boolean }) {
+  if (users.isError) return <p className="err">Не удалось загрузить исполнителей.</p>;
+  if (users.isPending) return <p className="small muted">Загружаем исполнителей…</p>;
+  if (!empty) return null;
+  return (
+    <p className="small muted">
+      Нет активных исполнителей. Выдайте роль «Исполнитель» в разделе «Пользователи».
+    </p>
+  );
+}
+
 export function AssignDialog({ ticket, refs, onClose }: AssignDialogProps) {
   const finish = useFinishAction();
   const assign = useAssignTicket();
   const users = useUsers();
   const tickets = useTickets();
   const [picked, setPicked] = useState<string>('');
+  const [missing, setMissing] = useState('');
 
   const rows = executorLoad(users.data ?? [], tickets.data ?? []);
 
   const submit = async () => {
     const row = rows.find(r => String(r.user.id) === picked);
-    if (!row) throw new Error('Выберите исполнителя');
+    if (!row) {
+      if (!rows.length) throw new Error('Выберите исполнителя');
+      setMissing('Выберите исполнителя');
+      document.querySelector<HTMLInputElement>('input[name="executor"]:enabled')?.focus();
+      return false;
+    }
     const fresh = await assign.mutateAsync({ id: ticket.id, assigneeId: row.user.id });
     finish(`Исполнитель назначен: ${row.user.name}`, fresh);
   };
@@ -46,15 +63,18 @@ export function AssignDialog({ ticket, refs, onClose }: AssignDialogProps) {
       onClose={onClose}
     >
       <TicketLine ticket={ticket} extra={placeOf(ticket, refs.locations)} />
-      {users.isError && <p className="err">Не удалось загрузить исполнителей.</p>}
-      {users.isPending && <p className="small muted">Загружаем исполнителей…</p>}
-      {users.data && rows.length === 0 && (
-        <p className="small muted">
-          Нет активных исполнителей. Выдайте роль «Исполнитель» в разделе «Пользователи».
-        </p>
-      )}
+      <RosterState users={users} empty={rows.length === 0} />
       {rows.length > 0 && (
-        <ExecutorPick rows={rows} current={ticket.assignee} picked={picked} onPick={setPicked} />
+        <ExecutorPick
+          rows={rows}
+          current={ticket.assignee}
+          picked={picked}
+          error={missing}
+          onPick={id => {
+            setPicked(id);
+            setMissing('');
+          }}
+        />
       )}
     </Dialog>
   );

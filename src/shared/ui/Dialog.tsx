@@ -3,14 +3,14 @@ import { BusyButton } from './BusyButton';
 import { Icon } from './Icon';
 import type { IconName } from './icon-names';
 import { useDialogLifecycle } from './use-dialog-lifecycle';
-import { useDialogSubmit } from './use-dialog-submit';
+import { useDialogSubmit, type DialogAction } from './use-dialog-submit';
 
 interface DialogProps {
   title: string;
   /* Диалог живёт, пока он смонтирован: вызывается после закрытия, родитель убирает его */
   onClose: () => void;
   /* Асинхронное действие. Ошибку нужно бросить: текст появится под формой, диалог останется */
-  onSubmit?: () => void | Promise<void>;
+  onSubmit?: DialogAction;
   ok?: string;
   okIcon?: IconName;
   cancel?: string;

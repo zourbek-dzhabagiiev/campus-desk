@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import { Dialog, Field, useToast } from '@/shared/ui';
 import { type Ticket, useCompleteTicket, TicketLine } from '@/entities/ticket';
 import { AfterPhotos } from './AfterPhotos';
 import { useAfterPhotos } from '../model/use-after-photos';
 import { useFinishAction } from '../model/use-finish-action';
+import { useRequiredText } from '../model/use-required-text';
 
 interface CompleteDialogProps {
   ticket: Ticket;
@@ -19,11 +19,11 @@ export function CompleteDialog({ ticket, byExecutor, onClose }: CompleteDialogPr
   const finish = useFinishAction();
   const complete = useCompleteTicket();
   const photos = useAfterPhotos(ticket.attachments.length);
-  const [text, setText] = useState('');
+  const field = useRequiredText();
 
   const submit = async () => {
-    const resolution = text.trim();
-    if (!resolution) throw new Error(EMPTY);
+    const resolution = field.text.trim();
+    if (!resolution) return field.reject(EMPTY);
     const { ticket: fresh, failed } = await complete.mutateAsync({
       id: ticket.id,
       resolution,
@@ -46,7 +46,7 @@ export function CompleteDialog({ ticket, byExecutor, onClose }: CompleteDialogPr
       onClose={onClose}
     >
       <TicketLine ticket={ticket} />
-      <Field label={byExecutor ? 'Комментарий: что сделано' : 'Что сделано'}>
+      <Field label={byExecutor ? 'Комментарий: что сделано' : 'Что сделано'} error={field.error}>
         {control => (
           <textarea
             {...control}
@@ -54,8 +54,7 @@ export function CompleteDialog({ ticket, byExecutor, onClose }: CompleteDialogPr
             rows={3}
             maxLength={2000}
             placeholder="Например: заменил картридж смесителя, протечки нет"
-            value={text}
-            onChange={e => setText(e.target.value)}
+            {...field.control}
           />
         )}
       </Field>
