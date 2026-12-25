@@ -5,7 +5,7 @@ export function BootScreen() {
   return (
     <div className="boot" role="status">
       <BrandLogo />
-      <p>Открываем Campus Desk…</p>
+      <p>Открываем Help Desk…</p>
     </div>
   );
 }

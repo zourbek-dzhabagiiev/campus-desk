@@ -31,7 +31,7 @@ export const usePageMetaState = (): PageMetaValue => {
   return value;
 };
 
-const APP_TITLE = 'Campus Desk';
+const APP_TITLE = 'Help Desk';
 
 /* Данные сравниваются по содержимому, поэтому новый массив крошек на каждый рендер не зацикливает эффект */
 export function usePageMeta(meta: PageMeta): void {

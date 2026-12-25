@@ -1,5 +1,5 @@
 {
-  "name": "campus-desk",
+  "name": "help-desk",
   "description": "Веб-интерфейс help-desk кампуса: заявки, сроки SLA, роли и отчёты",
   "private": true,
   "license": "MIT",
